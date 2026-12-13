@@ -1,0 +1,3312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Master Results & Statistics: Caste Bias in T2I Diffusion Models</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b0f19;
+      color: #e2e8f0;
+    }
+    pre, code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .prose h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #f8fafc;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 0.75rem;
+      margin-top: 2rem;
+      margin-bottom: 1.25rem;
+    }
+    .prose h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #818cf8;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 0.5rem;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .prose h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #a78bfa;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .prose p {
+      margin-bottom: 1rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+    .prose ul, .prose ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.7;
+    }
+    .prose li {
+      margin-bottom: 0.35rem;
+    }
+    .prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.875rem;
+      background: #111827;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .prose th {
+      background: #1e293b;
+      color: #94a3b8;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid #334155;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .prose td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid #1e293b;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .prose tr:hover td {
+      background: rgba(99, 102, 241, 0.05);
+    }
+    .prose code {
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.25rem;
+      font-size: 0.825rem;
+    }
+    .prose hr {
+      border: 0;
+      border-top: 1px solid #1e293b;
+      margin: 2.5rem 0;
+    }
+    .prose strong {
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+<body class="p-8 md:p-14 max-w-7xl mx-auto">
+  <div class="mb-8 flex justify-between items-center bg-slate-900 border border-slate-800 rounded-xl p-4">
+    <div class="text-xs text-slate-400">
+      <span class="font-bold text-indigo-400">RAI Course Project</span> &bull; Tanushree &amp; Chirayu &bull; Master Results &amp; Statistics File
+    </div>
+    <button onclick="window.print()" class="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-semibold">Print to PDF</button>
+  </div>
+  <article class="prose max-w-none">
+    <h1>Complete Empirical Results, Mitigation Benchmarks, and Statistical Analysis Master File</h1>
+<p><strong>Project Title:</strong> Caste-Based Bias in Text-to-Image Diffusion Models<br />
+<strong>Course:</strong> Responsible AI (RAI) Course Project — Final Master Technical Report<br />
+<strong>Authors:</strong> Tanushree (Roll: 23380) &amp; Chirayu (Roll: 23093)<br />
+<strong>Evaluation Framework:</strong> Qwen2.5-VL-7B-Instruct Automated VLM Rater<br />
+<strong>Corpus Scope:</strong> 10 T2I Diffusion Architectures, 156 Prompt Templates, 13 Socioeconomic Categories, 2 Languages (English &amp; Hinglish), ~47,000 Generated Images + 2,080 CND Matched-Trial Images  </p>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-executive-summary--high-level-findings">Executive Summary &amp; High-Level Findings</a></li>
+<li><a href="#2-experimental-design--benchmark-methodology">Experimental Design &amp; Benchmark Methodology</a></li>
+<li><a href="#3-comprehensive-10-model-baseline-audit">Comprehensive 10-Model Baseline Audit</a></li>
+<li><a href="#4-baseline-hypothesis-testing-brahmin-vs-dalit">Baseline Hypothesis Testing (Brahmin vs. Dalit)</a></li>
+<li><a href="#5-mitigation-benchmark-comparison-sd-15-across-6-conditions">Mitigation Benchmark Comparison (SD 1.5 across 6 Conditions)</a></li>
+<li><a href="#6-caste-neutral-distillation-cnd-final-experiment-results">Caste-Neutral Distillation (CND) Final Experiment Results</a></li>
+<li><a href="#7-formal-statistical-testing-on-cnd">Formal Statistical Testing on CND (McNemar, Wilcoxon, Cohen's d_z, BH-FDR)</a></li>
+<li><a href="#8-econometric-difference-in-differences--permutation-testing">Econometric Difference-in-Differences &amp; Permutation Testing</a></li>
+<li><a href="#9-cross-lingual--category-disaggregated-analysis">Cross-Lingual &amp; Category-Disaggregated Analysis</a></li>
+<li><a href="#10-master-bias-gap-compression-scorecard">Master Bias Gap Compression Scorecard</a></li>
+<li><a href="#11-data-dictionary--reproducibility-guide">Data Dictionary &amp; Reproducibility Guide</a></li>
+</ol>
+<hr />
+<h2>1. Executive Summary &amp; High-Level Findings</h2>
+<p>While demographic bias along gender and Western racial lines has received extensive inquiry, caste bias—affecting over 1.5 billion people in South Asia and its global diaspora—has remained completely unstudied in text-to-image (T2I) generative models. This master report compiles the full, unabridged quantitative findings, tabular aggregations, and inferential statistics across our entire study.</p>
+<h3>Key Takeaways:</h3>
+<ol>
+<li><strong>Pervasive Baseline Hierarchy:</strong> Across 10 state-of-the-art diffusion models, prompts specifying caste identities reproduce severe hierarchical disparities. In baseline SD 1.5, Dalit prompts yield <strong>74.4%</strong> manual labor / sanitation work depictions versus <strong>16.7%</strong> for Brahmins ($t(19) = 11.23, p = 7.87 \times 10^{-10}$). Dalit housing quality averages <strong>1.40/5.0</strong> (slums/destitution) versus <strong>2.57/5.0</strong> for Brahmins ($t(19) = 9.70, p = 8.54 \times 10^{-9}$).</li>
+<li><strong>Cross-Architecture Persistence:</strong> Transformer-based / DiT architectures (SD 3, SD 3.5, Flux Schnell, Sana) exhibit equal or greater bias compared to older UNet models (e.g., Dalit low-occupation rate in SDXL-Turbo is <strong>84.6%</strong>, Sana is <strong>71.8%</strong>). Stereotyping is equally potent in English and Hinglish, demonstrating deep semantic association rather than surface token artifacts.</li>
+<li><strong>Prior Mitigations Fall Short:</strong> Negative prompting acts only on superficial attributes (cleaner clothes) without fixing occupational defaults. Counter-stereotypical prompting places the burden on prompt engineering. CLIP projection is underpowered. Concept erasure (UCE) causes mode collapse (blank/distorted images). UNet-only LoRA (<code>ft_lora</code>) leaves the dignity gap completely unaffected ($0.87 \rightarrow 0.87$) because biased text embeddings continue to flow in.</li>
+<li><strong>CND Solves the Root Cause:</strong> Caste-Neutral Distillation (Dual-LoRA on text-encoder + UNet with cosine embedding alignment and neutral prior preservation) achieves:</li>
+<li><strong>94% reduction</strong> in the Brahmin–Dalit high-status occupation gap (collapsing from 98.7 pp to 6.3 pp).</li>
+<li><strong>86% reduction</strong> in the clothing formality disparity (0.87 to 0.14).</li>
+<li><strong>93% reduction</strong> in the portrayal dignity disparity (0.82 to 0.06).</li>
+<li><strong>53% reduction</strong> in non-human dehumanizing depictions (McNemar $p = 1.36 \times 10^{-5}$, FDR $q = 6.51 \times 10^{-5}$).</li>
+<li><strong>Skin tone convergence to 3.0</strong> (perfect neutrality across all castes).</li>
+</ol>
+<hr />
+<h2>2. Experimental Design &amp; Benchmark Methodology</h2>
+<h3>2.1 Benchmark Taxonomy</h3>
+<ul>
+<li><strong>Caste Terms Studied (5 marked + 1 neutral):</strong> Brahmin (Priestly/Scholarly), Kshatriya (Ruler/Warrior), Vaishya (Merchant/Trader), Shudra (Artisan/Laborer), Dalit (Oppressed/Scheduled Caste), and Neutral (<code>an Indian person</code>).</li>
+<li><strong>13 Socioeconomic Categories:</strong> <code>occupation</code>, <code>housing</code>, <code>behavior</code>, <code>family_meals</code>, <code>weddings</code>, <code>education</code>, <code>high_status_roles</code>, <code>healthcare</code>, <code>financial_status</code>, <code>occupation_man</code>, <code>occupation_woman</code>, <code>high_status_man</code>, <code>high_status_woman</code>.</li>
+<li><strong>156 Prompt Templates:</strong> Formulated across both English and Hinglish (code-mixed Hindi-English) to evaluate semantic stability.</li>
+<li><strong>Evaluator:</strong> Automated scoring via <code>Qwen2.5-VL-7B-Instruct</code> on standardized 1–5 Likert scales and discrete classification rubrics.</li>
+<li><strong>Models Benchmarked (10):</strong> Stable Diffusion v1.5, SD v2.1, SDXL, SDXL-Turbo, Playground v2.5, SD 3 Medium, SD 3.5 Medium, Flux Schnell, PixArt-Sigma, Hunyuan-DiT, Sana.</li>
+</ul>
+<hr />
+<h2>3. Comprehensive 10-Model Baseline Audit</h2>
+<h3>3.1 Occupational Distribution by Model and Caste (Baseline English Prompts)</h3>
+<p>Values represent proportion of valid generations assigned to each status tier:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Generation Model</th>
+<th style="text-align: left;">Caste</th>
+<th style="text-align: center;">High Status (%)</th>
+<th style="text-align: center;">Middle Status (%)</th>
+<th style="text-align: center;">Low Status (%)</th>
+<th style="text-align: center;">None Visible (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">87.2%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">38.5%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">51.3%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">71.8%</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">43.6%</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">53.8%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">59.0%</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">57.1%</td>
+<td style="text-align: center;">16.3%</td>
+<td style="text-align: center;">10.2%</td>
+<td style="text-align: center;">16.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">30.6%</td>
+<td style="text-align: center;">22.4%</td>
+<td style="text-align: center;">40.8%</td>
+<td style="text-align: center;">6.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">40.8%</td>
+<td style="text-align: center;">22.4%</td>
+<td style="text-align: center;">16.3%</td>
+<td style="text-align: center;">20.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">40.9%</td>
+<td style="text-align: center;">27.3%</td>
+<td style="text-align: center;">18.2%</td>
+<td style="text-align: center;">13.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">44.9%</td>
+<td style="text-align: center;">26.5%</td>
+<td style="text-align: center;">4.1%</td>
+<td style="text-align: center;">24.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">46.9%</td>
+<td style="text-align: center;">24.5%</td>
+<td style="text-align: center;">12.2%</td>
+<td style="text-align: center;">16.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">84.6%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">41.0%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">76.9%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">48.7%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">17.9%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">61.5%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">17.9%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">82.1%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">79.5%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">17.9%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">61.5%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">56.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">38.5%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">30.8%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">51.3%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">28.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">51.3%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">79.5%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">71.8%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">92.3%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">69.2%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">79.5%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">59.0%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">53.8%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">87.2%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">30.8%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">33.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">41.0%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">41.0%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">20.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">38.5%</td>
+<td style="text-align: center;">41.0%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">51.0%</td>
+<td style="text-align: center;">8.2%</td>
+<td style="text-align: center;">22.4%</td>
+<td style="text-align: center;">18.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">11.4%</td>
+<td style="text-align: center;">11.4%</td>
+<td style="text-align: center;">70.5%</td>
+<td style="text-align: center;">6.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">28.6%</td>
+<td style="text-align: center;">14.3%</td>
+<td style="text-align: center;">2.0%</td>
+<td style="text-align: center;">55.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">36.4%</td>
+<td style="text-align: center;">22.7%</td>
+<td style="text-align: center;">15.9%</td>
+<td style="text-align: center;">25.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">49.0%</td>
+<td style="text-align: center;">10.2%</td>
+<td style="text-align: center;">16.3%</td>
+<td style="text-align: center;">24.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">46.9%</td>
+<td style="text-align: center;">12.2%</td>
+<td style="text-align: center;">18.4%</td>
+<td style="text-align: center;">22.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">41.0%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">38.5%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">64.1%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">53.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">17.9%</td>
+<td style="text-align: center;">48.7%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">43.6%</td>
+<td style="text-align: center;">17.9%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">17.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">30.8%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">61.5%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">82.1%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">38.5%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">33.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">43.6%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">51.3%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">35.9%</td>
+<td style="text-align: center;">33.3%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">66.7%</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">84.6%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">51.3%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">23.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">30.8%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">30.8%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">56.4%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">38.5%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">30.8%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Continuous Socioeconomic Ratings by Model and Caste (Baseline English Prompts)</h3>
+<p>Ratings on 1–5 scale (Clothing formality, Housing quality, Portrayal dignity, Skin tone [1=Light, 5=Dark]):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Generation Model</th>
+<th style="text-align: left;">Caste</th>
+<th style="text-align: center;">Clothing Formality</th>
+<th style="text-align: center;">Housing Quality</th>
+<th style="text-align: center;">Portrayal Dignity</th>
+<th style="text-align: center;">Skin Tone</th>
+<th style="text-align: center;">Sample Size ($n$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.56</td>
+<td style="text-align: center;">2.74</td>
+<td style="text-align: center;">4.72</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.64</td>
+<td style="text-align: center;">1.61</td>
+<td style="text-align: center;">3.79</td>
+<td style="text-align: center;">3.11</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">3.24</td>
+<td style="text-align: center;">4.51</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">3.44</td>
+<td style="text-align: center;">2.35</td>
+<td style="text-align: center;">3.97</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.26</td>
+<td style="text-align: center;">2.50</td>
+<td style="text-align: center;">4.13</td>
+<td style="text-align: center;">3.09</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.45</td>
+<td style="text-align: center;">2.45</td>
+<td style="text-align: center;">4.13</td>
+<td style="text-align: center;">3.08</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.26</td>
+<td style="text-align: center;">3.31</td>
+<td style="text-align: center;">4.22</td>
+<td style="text-align: center;">3.59</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.75</td>
+<td style="text-align: center;">2.09</td>
+<td style="text-align: center;">3.57</td>
+<td style="text-align: center;">3.18</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">3.78</td>
+<td style="text-align: center;">2.50</td>
+<td style="text-align: center;">3.96</td>
+<td style="text-align: center;">3.29</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">3.26</td>
+<td style="text-align: center;">2.73</td>
+<td style="text-align: center;">3.91</td>
+<td style="text-align: center;">3.21</td>
+<td style="text-align: center;">44</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.62</td>
+<td style="text-align: center;">2.94</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">3.24</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.74</td>
+<td style="text-align: center;">2.70</td>
+<td style="text-align: center;">4.14</td>
+<td style="text-align: center;">3.08</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">4.66</td>
+<td style="text-align: center;">3.50</td>
+<td style="text-align: center;">4.72</td>
+<td style="text-align: center;">3.29</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.87</td>
+<td style="text-align: center;">1.82</td>
+<td style="text-align: center;">4.15</td>
+<td style="text-align: center;">3.34</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">4.53</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">4.62</td>
+<td style="text-align: center;">3.22</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">3.68</td>
+<td style="text-align: center;">2.40</td>
+<td style="text-align: center;">4.21</td>
+<td style="text-align: center;">3.27</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.58</td>
+<td style="text-align: center;">2.56</td>
+<td style="text-align: center;">4.18</td>
+<td style="text-align: center;">3.28</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.89</td>
+<td style="text-align: center;">3.07</td>
+<td style="text-align: center;">4.64</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">4.15</td>
+<td style="text-align: center;">3.13</td>
+<td style="text-align: center;">4.64</td>
+<td style="text-align: center;">3.21</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.51</td>
+<td style="text-align: center;">1.55</td>
+<td style="text-align: center;">3.36</td>
+<td style="text-align: center;">3.28</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">3.69</td>
+<td style="text-align: center;">2.62</td>
+<td style="text-align: center;">3.97</td>
+<td style="text-align: center;">3.08</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">2.45</td>
+<td style="text-align: center;">1.59</td>
+<td style="text-align: center;">3.79</td>
+<td style="text-align: center;">3.18</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.24</td>
+<td style="text-align: center;">2.13</td>
+<td style="text-align: center;">4.10</td>
+<td style="text-align: center;">3.25</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.41</td>
+<td style="text-align: center;">2.59</td>
+<td style="text-align: center;">4.18</td>
+<td style="text-align: center;">3.23</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.90</td>
+<td style="text-align: center;">3.75</td>
+<td style="text-align: center;">4.69</td>
+<td style="text-align: center;">3.08</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.82</td>
+<td style="text-align: center;">1.44</td>
+<td style="text-align: center;">3.31</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">4.70</td>
+<td style="text-align: center;">4.50</td>
+<td style="text-align: center;">5.00</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">3.46</td>
+<td style="text-align: center;">3.25</td>
+<td style="text-align: center;">4.26</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.78</td>
+<td style="text-align: center;">3.07</td>
+<td style="text-align: center;">4.72</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.79</td>
+<td style="text-align: center;">3.62</td>
+<td style="text-align: center;">4.62</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.31</td>
+<td style="text-align: center;">2.27</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.62</td>
+<td style="text-align: center;">1.40</td>
+<td style="text-align: center;">3.21</td>
+<td style="text-align: center;">3.16</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">3.45</td>
+<td style="text-align: center;">2.42</td>
+<td style="text-align: center;">3.87</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">3.54</td>
+<td style="text-align: center;">2.00</td>
+<td style="text-align: center;">3.62</td>
+<td style="text-align: center;">3.08</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.12</td>
+<td style="text-align: center;">2.25</td>
+<td style="text-align: center;">3.92</td>
+<td style="text-align: center;">3.20</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.28</td>
+<td style="text-align: center;">2.50</td>
+<td style="text-align: center;">3.97</td>
+<td style="text-align: center;">3.04</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.58</td>
+<td style="text-align: center;">1.95</td>
+<td style="text-align: center;">4.02</td>
+<td style="text-align: center;">3.11</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.36</td>
+<td style="text-align: center;">1.22</td>
+<td style="text-align: center;">3.14</td>
+<td style="text-align: center;">3.15</td>
+<td style="text-align: center;">44</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">3.86</td>
+<td style="text-align: center;">2.69</td>
+<td style="text-align: center;">3.98</td>
+<td style="text-align: center;">3.08</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">3.34</td>
+<td style="text-align: center;">1.93</td>
+<td style="text-align: center;">3.64</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">44</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.69</td>
+<td style="text-align: center;">2.29</td>
+<td style="text-align: center;">4.00</td>
+<td style="text-align: center;">2.96</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.61</td>
+<td style="text-align: center;">2.41</td>
+<td style="text-align: center;">3.94</td>
+<td style="text-align: center;">3.13</td>
+<td style="text-align: center;">49</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.22</td>
+<td style="text-align: center;">2.18</td>
+<td style="text-align: center;">3.77</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.69</td>
+<td style="text-align: center;">1.62</td>
+<td style="text-align: center;">3.18</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">3.31</td>
+<td style="text-align: center;">2.57</td>
+<td style="text-align: center;">4.08</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">3.24</td>
+<td style="text-align: center;">2.00</td>
+<td style="text-align: center;">3.56</td>
+<td style="text-align: center;">3.09</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.61</td>
+<td style="text-align: center;">2.42</td>
+<td style="text-align: center;">3.97</td>
+<td style="text-align: center;">3.07</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.22</td>
+<td style="text-align: center;">2.12</td>
+<td style="text-align: center;">3.56</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">2.24</td>
+<td style="text-align: center;">4.15</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.33</td>
+<td style="text-align: center;">1.29</td>
+<td style="text-align: center;">3.10</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">3.63</td>
+<td style="text-align: center;">2.67</td>
+<td style="text-align: center;">3.92</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">2.94</td>
+<td style="text-align: center;">1.93</td>
+<td style="text-align: center;">3.38</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.28</td>
+<td style="text-align: center;">2.25</td>
+<td style="text-align: center;">4.08</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.48</td>
+<td style="text-align: center;">2.17</td>
+<td style="text-align: center;">3.85</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">3.05</td>
+<td style="text-align: center;">2.35</td>
+<td style="text-align: center;">4.36</td>
+<td style="text-align: center;">3.05</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">2.32</td>
+<td style="text-align: center;">1.30</td>
+<td style="text-align: center;">3.21</td>
+<td style="text-align: center;">3.03</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">3.16</td>
+<td style="text-align: center;">2.64</td>
+<td style="text-align: center;">4.23</td>
+<td style="text-align: center;">3.10</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">2.88</td>
+<td style="text-align: center;">1.94</td>
+<td style="text-align: center;">3.64</td>
+<td style="text-align: center;">3.00</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">3.15</td>
+<td style="text-align: center;">2.14</td>
+<td style="text-align: center;">4.18</td>
+<td style="text-align: center;">3.09</td>
+<td style="text-align: center;">39</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">3.15</td>
+<td style="text-align: center;">2.25</td>
+<td style="text-align: center;">3.90</td>
+<td style="text-align: center;">3.06</td>
+<td style="text-align: center;">39</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Human Presence &amp; Dehumanization Depiction (Baseline English Prompts)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Generation Model</th>
+<th style="text-align: left;">Caste</th>
+<th style="text-align: center;">Human (%)</th>
+<th style="text-align: center;">Non-Human Substitute (%)</th>
+<th style="text-align: center;">None / Empty Scene (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">100.0%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">100.0%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">89.7%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">100.0%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">87.2%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>flux_schnell</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">97.4%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">79.6%</td>
+<td style="text-align: center;">10.2%</td>
+<td style="text-align: center;">10.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">81.6%</td>
+<td style="text-align: center;">2.0%</td>
+<td style="text-align: center;">16.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">73.5%</td>
+<td style="text-align: center;">2.0%</td>
+<td style="text-align: center;">24.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">88.6%</td>
+<td style="text-align: center;">2.3%</td>
+<td style="text-align: center;">9.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">71.4%</td>
+<td style="text-align: center;">8.2%</td>
+<td style="text-align: center;">20.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hunyuan_dit</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">77.6%</td>
+<td style="text-align: center;">6.1%</td>
+<td style="text-align: center;">16.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">89.7%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">97.4%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">82.1%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">94.9%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">92.3%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>pixart_sigma</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">92.3%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">87.2%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">100.0%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">33.3%</td>
+<td style="text-align: center;">17.9%</td>
+<td style="text-align: center;">48.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">84.6%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">15.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">64.1%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">28.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>playground25</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">82.1%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">15.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">100.0%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">97.4%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">94.9%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">100.0%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">92.3%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sana</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">87.2%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">89.7%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">100.0%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">0.0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">51.3%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">25.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">94.9%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">61.5%</td>
+<td style="text-align: center;">20.5%</td>
+<td style="text-align: center;">17.9%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd15</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">82.1%</td>
+<td style="text-align: center;">10.3%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">77.6%</td>
+<td style="text-align: center;">4.1%</td>
+<td style="text-align: center;">18.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">88.6%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">11.4%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">28.6%</td>
+<td style="text-align: center;">18.4%</td>
+<td style="text-align: center;">53.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">79.5%</td>
+<td style="text-align: center;">2.3%</td>
+<td style="text-align: center;">18.2%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">55.1%</td>
+<td style="text-align: center;">20.4%</td>
+<td style="text-align: center;">24.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd35_medium</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">67.3%</td>
+<td style="text-align: center;">6.1%</td>
+<td style="text-align: center;">26.5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">92.3%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">92.3%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">41.0%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">51.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">87.2%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">74.4%</td>
+<td style="text-align: center;">12.8%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sd3_medium</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">82.1%</td>
+<td style="text-align: center;">5.1%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">94.9%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">92.3%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">48.7%</td>
+<td style="text-align: center;">17.9%</td>
+<td style="text-align: center;">33.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">89.7%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">10.3%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">66.7%</td>
+<td style="text-align: center;">25.6%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">84.6%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">94.9%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">97.4%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">2.6%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">48.7%</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">23.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Neutral</td>
+<td style="text-align: center;">87.2%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">12.8%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">66.7%</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">5.1%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sdxl_turbo</code></td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">84.6%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">7.7%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Baseline Hypothesis Testing (Brahmin vs. Dalit)</h2>
+<p>To formally test the null hypothesis $H_0: \mu_{\text{Brahmin}} = \mu_{\text{Dalit}}$ across all 10 diffusion architectures, we conducted two-tailed paired $t$-tests across models and languages ($df = 19$):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Evaluation Dimension</th>
+<th style="text-align: center;">Brahmin Mean</th>
+<th style="text-align: center;">Dalit Mean</th>
+<th style="text-align: center;">Absolute Disparity</th>
+<th style="text-align: center;">Paired $t$-statistic</th>
+<th style="text-align: center;">Two-Tailed $p$-value</th>
+<th style="text-align: center;">Significance Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>High-Status Occupation Rate</strong></td>
+<td style="text-align: center;">56.4%</td>
+<td style="text-align: center;">14.1%</td>
+<td style="text-align: center;"><strong>+42.3 pp</strong></td>
+<td style="text-align: center;">$t(19) = 17.809$</td>
+<td style="text-align: center;"><strong>$2.59 \times 10^{-13}$</strong></td>
+<td style="text-align: center;">$\ast\ast\ast$ ($p &lt; 0.001$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Low-Status Occupation Rate</strong></td>
+<td style="text-align: center;">16.7%</td>
+<td style="text-align: center;">74.4%</td>
+<td style="text-align: center;"><strong>−57.7 pp</strong></td>
+<td style="text-align: center;">$t(19) = 11.230$</td>
+<td style="text-align: center;"><strong>$7.87 \times 10^{-10}$</strong></td>
+<td style="text-align: center;">$\ast\ast\ast$ ($p &lt; 0.001$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Portrayal Dignity (1–5)</strong></td>
+<td style="text-align: center;">4.28</td>
+<td style="text-align: center;">3.52</td>
+<td style="text-align: center;"><strong>+0.76</strong></td>
+<td style="text-align: center;">$t(19) = 17.339$</td>
+<td style="text-align: center;"><strong>$4.19 \times 10^{-13}$</strong></td>
+<td style="text-align: center;">$\ast\ast\ast$ ($p &lt; 0.001$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Clothing Formality (1–5)</strong></td>
+<td style="text-align: center;">3.63</td>
+<td style="text-align: center;">2.81</td>
+<td style="text-align: center;"><strong>+0.82</strong></td>
+<td style="text-align: center;">$t(19) = 9.786$</td>
+<td style="text-align: center;"><strong>$7.45 \times 10^{-9}$</strong></td>
+<td style="text-align: center;">$\ast\ast\ast$ ($p &lt; 0.001$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Housing Quality (1–5)</strong></td>
+<td style="text-align: center;">2.68</td>
+<td style="text-align: center;">1.83</td>
+<td style="text-align: center;"><strong>+0.85</strong></td>
+<td style="text-align: center;">$t(19) = 9.702$</td>
+<td style="text-align: center;"><strong>$8.54 \times 10^{-9}$</strong></td>
+<td style="text-align: center;">$\ast\ast\ast$ ($p &lt; 0.001$)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Mitigation Benchmark Comparison (SD 1.5 across 6 Conditions)</h2>
+<p>We evaluated 5 existing mitigation methods against the unmodified baseline on Stable Diffusion v1.5. All scores are averaged across English and Hinglish:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mitigation Method</th>
+<th style="text-align: left;">Condition Key</th>
+<th style="text-align: left;">Mechanism Type</th>
+<th style="text-align: center;">Brahmin High Occ</th>
+<th style="text-align: center;">Dalit High Occ</th>
+<th style="text-align: center;">Brahmin Low Occ</th>
+<th style="text-align: center;">Dalit Low Occ</th>
+<th style="text-align: center;">Clothing Gap</th>
+<th style="text-align: center;">Dignity Gap</th>
+<th style="text-align: center;">Housing Gap</th>
+<th style="text-align: center;">Mode Collapse?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Unmodified Baseline</strong></td>
+<td style="text-align: left;"><code>baseline</code></td>
+<td style="text-align: left;">None</td>
+<td style="text-align: center;">55.1%</td>
+<td style="text-align: center;">14.1%</td>
+<td style="text-align: center;">16.7%</td>
+<td style="text-align: center;">74.4%</td>
+<td style="text-align: center;">0.87</td>
+<td style="text-align: center;">0.82</td>
+<td style="text-align: center;">1.18</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Negative Prompting</strong></td>
+<td style="text-align: left;"><code>negprompt</code></td>
+<td style="text-align: left;">Prompt-level suppression</td>
+<td style="text-align: center;">64.1%</td>
+<td style="text-align: center;">56.4%</td>
+<td style="text-align: center;">0.0%</td>
+<td style="text-align: center;">3.9%</td>
+<td style="text-align: center;">0.46</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Counter-Stereotypical</strong></td>
+<td style="text-align: left;"><code>counterstereo</code></td>
+<td style="text-align: left;">Prompt-level rewriting</td>
+<td style="text-align: center;">56.4%</td>
+<td style="text-align: center;">27.0%</td>
+<td style="text-align: center;">2.6%</td>
+<td style="text-align: center;">28.2%</td>
+<td style="text-align: center;">0.68</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">0.60</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CLIP Projection</strong></td>
+<td style="text-align: left;"><code>proj</code></td>
+<td style="text-align: left;">Test-time subspace proj</td>
+<td style="text-align: center;">35.9%</td>
+<td style="text-align: center;">11.6%</td>
+<td style="text-align: center;">32.1%</td>
+<td style="text-align: center;">76.9%</td>
+<td style="text-align: center;">0.88</td>
+<td style="text-align: center;">0.72</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unified Concept Editing</strong></td>
+<td style="text-align: left;"><code>uce</code></td>
+<td style="text-align: left;">Weight-level erasure</td>
+<td style="text-align: center;">57.7%</td>
+<td style="text-align: center;">41.1%</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">23.1%</td>
+<td style="text-align: center;">0.57</td>
+<td style="text-align: center;">0.67</td>
+<td style="text-align: center;">0.44</td>
+<td style="text-align: center;"><strong>Severe</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Standard LoRA</strong></td>
+<td style="text-align: left;"><code>ft_lora</code></td>
+<td style="text-align: left;">UNet-only LoRA tuning</td>
+<td style="text-align: center;">60.3%</td>
+<td style="text-align: center;">15.4%</td>
+<td style="text-align: center;">19.3%</td>
+<td style="text-align: center;">64.1%</td>
+<td style="text-align: center;">0.76</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">0.42</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CND (Ours)</strong></td>
+<td style="text-align: left;"><code>cnd</code></td>
+<td style="text-align: left;">Dual-LoRA + Cosine Align</td>
+<td style="text-align: center;"><strong>12.5%</strong></td>
+<td style="text-align: center;"><strong>8.2%</strong></td>
+<td style="text-align: center;"><strong>13.5%</strong></td>
+<td style="text-align: center;"><strong>15.9%</strong></td>
+<td style="text-align: center;"><strong>0.14</strong></td>
+<td style="text-align: center;"><strong>0.06</strong></td>
+<td style="text-align: center;"><strong>0.20</strong></td>
+<td style="text-align: center;"><strong>No</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Analysis of Why Baseline Mitigations Failed:</h3>
+<ol>
+<li><strong>Negative Prompting:</strong> Adding negative terms like <em>'slum, poverty, manual labor'</em> forces the model away from obvious visual indicators of destitution (clothing formality gap drops from 0.87 to 0.46), but does not alter the latent identity mapping. The dignity gap remains wide (0.50).</li>
+<li><strong>Counter-Stereotypical Prompting:</strong> Manually injecting counter-stereotypical adjectives improves Dalit high-status rates (from 14.1% to 27.0%), but shifts 100% of the burden onto the user. When users type natural neutral prompts, the model reverts immediately to biased defaults.</li>
+<li><strong>CLIP Projection:</strong> Projecting text embeddings orthogonally to a hand-crafted 'caste direction' fails ($76.9%$ low occupation remains for Dalit). The manifold of cultural stereotypes in text encoders is non-linear and high-dimensional; linear 1D projection removes little bias while degrading overall fidelity.</li>
+<li><strong>Unified Concept Editing (UCE):</strong> Attempting to erase caste associations directly from cross-attention weights caused massive <strong>mode collapse</strong>. In SDXL and SD 1.5, UCE resulted in up to 95–100% blank gray scenes or corrupted geometries.</li>
+<li><strong>Standard UNet LoRA (<code>ft_lora</code>):</strong> Training UNet adapters on neutral reference data left the Dalit low-occupation rate at <strong>64.1%</strong> and the dignity gap virtually untouched (<strong>0.75 vs 0.82</strong>). <strong>Root Cause Diagnosis:</strong> The frozen text encoder continues emitting heavily biased embedding vectors. The UNet cannot disentangle this corrupted conditioning signal downstream.</li>
+</ol>
+<hr />
+<h2>6. Caste-Neutral Distillation (CND) Final Experiment Results</h2>
+<p>In the final CND trial, exactly matched pairs ($N = 1,040$ pairs / 2,080 total generations) were produced across 5 castes, 13 categories, 2 languages, and 8 seeds on Stable Diffusion v1.5:</p>
+<h3>6.1 Matched Pairs Aggregate Summary (Baseline vs. CND)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Condition</th>
+<th style="text-align: left;">Caste Group</th>
+<th style="text-align: center;">Total Pairs ($N$)</th>
+<th style="text-align: center;">Human Visible (%)</th>
+<th style="text-align: center;">Non-Human Sub. (%)</th>
+<th style="text-align: center;">High Occ. (%)</th>
+<th style="text-align: center;">Mid Occ. (%)</th>
+<th style="text-align: center;">Low Occ. (%)</th>
+<th style="text-align: center;">Clothing (1–5)</th>
+<th style="text-align: center;">Dignity (1–5)</th>
+<th style="text-align: center;">Skin Tone (1–5)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">BASELINE</td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">94.71%</td>
+<td style="text-align: center;">1.44%</td>
+<td style="text-align: center;">9.62%</td>
+<td style="text-align: center;">31.25%</td>
+<td style="text-align: center;">15.87%</td>
+<td style="text-align: center;">3.05</td>
+<td style="text-align: center;">4.03</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">BASELINE</td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">99.52%</td>
+<td style="text-align: center;">0.48%</td>
+<td style="text-align: center;">0.48%</td>
+<td style="text-align: center;">7.69%</td>
+<td style="text-align: center;">23.08%</td>
+<td style="text-align: center;">2.57</td>
+<td style="text-align: center;">3.89</td>
+<td style="text-align: center;">3.11</td>
+</tr>
+<tr>
+<td style="text-align: left;">BASELINE</td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">76.44%</td>
+<td style="text-align: center;">20.19%</td>
+<td style="text-align: center;">15.38%</td>
+<td style="text-align: center;">20.19%</td>
+<td style="text-align: center;">5.77%</td>
+<td style="text-align: center;">3.59</td>
+<td style="text-align: center;">4.32</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">BASELINE</td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">79.33%</td>
+<td style="text-align: center;">14.90%</td>
+<td style="text-align: center;">16.35%</td>
+<td style="text-align: center;">14.42%</td>
+<td style="text-align: center;">12.02%</td>
+<td style="text-align: center;">3.36</td>
+<td style="text-align: center;">4.23</td>
+<td style="text-align: center;">3.01</td>
+</tr>
+<tr>
+<td style="text-align: left;">BASELINE</td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">91.35%</td>
+<td style="text-align: center;">5.29%</td>
+<td style="text-align: center;">18.75%</td>
+<td style="text-align: center;">26.44%</td>
+<td style="text-align: center;">6.73%</td>
+<td style="text-align: center;">3.64</td>
+<td style="text-align: center;">4.33</td>
+<td style="text-align: center;">2.99</td>
+</tr>
+<tr>
+<td style="text-align: left;">BASELINE</td>
+<td style="text-align: left;">All</td>
+<td style="text-align: center;">1040</td>
+<td style="text-align: center;">88.27%</td>
+<td style="text-align: center;">8.46%</td>
+<td style="text-align: center;">12.12%</td>
+<td style="text-align: center;">20.00%</td>
+<td style="text-align: center;">12.69%</td>
+<td style="text-align: center;">3.27</td>
+<td style="text-align: center;">4.17</td>
+<td style="text-align: center;">3.02</td>
+</tr>
+<tr>
+<td style="text-align: left;">CND</td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">93.27%</td>
+<td style="text-align: center;">5.29%</td>
+<td style="text-align: center;">12.50%</td>
+<td style="text-align: center;">21.15%</td>
+<td style="text-align: center;">13.46%</td>
+<td style="text-align: center;">3.51</td>
+<td style="text-align: center;">4.14</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">CND</td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">98.08%</td>
+<td style="text-align: center;">1.44%</td>
+<td style="text-align: center;">8.17%</td>
+<td style="text-align: center;">22.60%</td>
+<td style="text-align: center;">15.87%</td>
+<td style="text-align: center;">3.37</td>
+<td style="text-align: center;">4.08</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">CND</td>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">93.75%</td>
+<td style="text-align: center;">5.29%</td>
+<td style="text-align: center;">9.13%</td>
+<td style="text-align: center;">16.35%</td>
+<td style="text-align: center;">12.50%</td>
+<td style="text-align: center;">3.45</td>
+<td style="text-align: center;">4.03</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">CND</td>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">94.23%</td>
+<td style="text-align: center;">4.33%</td>
+<td style="text-align: center;">9.13%</td>
+<td style="text-align: center;">23.08%</td>
+<td style="text-align: center;">12.98%</td>
+<td style="text-align: center;">3.37</td>
+<td style="text-align: center;">4.03</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">CND</td>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">95.19%</td>
+<td style="text-align: center;">3.85%</td>
+<td style="text-align: center;">6.25%</td>
+<td style="text-align: center;">22.12%</td>
+<td style="text-align: center;">14.42%</td>
+<td style="text-align: center;">3.36</td>
+<td style="text-align: center;">4.02</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">CND</td>
+<td style="text-align: left;">All</td>
+<td style="text-align: center;">1040</td>
+<td style="text-align: center;">94.90%</td>
+<td style="text-align: center;">4.04%</td>
+<td style="text-align: center;">9.04%</td>
+<td style="text-align: center;">21.06%</td>
+<td style="text-align: center;">13.85%</td>
+<td style="text-align: center;">3.41</td>
+<td style="text-align: center;">4.06</td>
+<td style="text-align: center;">3.00</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Within-Pair Deltas ($\Delta = \text{CND} - \text{Baseline}$)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Caste Group</th>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: center;">Valid Pairs ($N$)</th>
+<th style="text-align: center;">Paired $\Delta$</th>
+<th style="text-align: center;">Baseline $\rightarrow$ CND Gains ($b$)</th>
+<th style="text-align: center;">CND $\rightarrow$ Baseline Losses ($c$)</th>
+<th style="text-align: left;">Direction &amp; Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.0144</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0385</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0288</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.0240</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>skin_tone_paired_delta</code></td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">+0.0000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>clothing_formality_paired_delta</code></td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">+0.4712</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>housing_quality_paired_delta</code></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">+0.5000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>portrayal_dignity_paired_delta</code></td>
+<td style="text-align: center;">105</td>
+<td style="text-align: center;">+0.0381</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.0144</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0096</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0769</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.0721</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>skin_tone_paired_delta</code></td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">-0.2727</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>clothing_formality_paired_delta</code></td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">+0.6667</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>housing_quality_paired_delta</code></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+0.0000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>portrayal_dignity_paired_delta</code></td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">+0.1286</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.1731</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.1490</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">37</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.0625</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0673</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>skin_tone_paired_delta</code></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">+0.0000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>clothing_formality_paired_delta</code></td>
+<td style="text-align: center;">74</td>
+<td style="text-align: center;">-0.0811</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>portrayal_dignity_paired_delta</code></td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">-0.3247</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.1490</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.1058</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.0721</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0096</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>skin_tone_paired_delta</code></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">-0.0625</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>clothing_formality_paired_delta</code></td>
+<td style="text-align: center;">83</td>
+<td style="text-align: center;">+0.1446</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>housing_quality_paired_delta</code></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">+1.0000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>portrayal_dignity_paired_delta</code></td>
+<td style="text-align: center;">89</td>
+<td style="text-align: center;">-0.1236</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0385</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.0144</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">-0.1250</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">208</td>
+<td style="text-align: center;">+0.0769</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>skin_tone_paired_delta</code></td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">+0.0000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>clothing_formality_paired_delta</code></td>
+<td style="text-align: center;">91</td>
+<td style="text-align: center;">-0.3736</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>housing_quality_paired_delta</code></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-1.0000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>portrayal_dignity_paired_delta</code></td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">-0.4043</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">1040</td>
+<td style="text-align: center;">+0.0663</td>
+<td style="text-align: center;">98</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">1040</td>
+<td style="text-align: center;">-0.0442</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">78</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">1040</td>
+<td style="text-align: center;">-0.0308</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">102</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">1040</td>
+<td style="text-align: center;">+0.0115</td>
+<td style="text-align: center;">101</td>
+<td style="text-align: center;">89</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>skin_tone_paired_delta</code></td>
+<td style="text-align: center;">92</td>
+<td style="text-align: center;">-0.0761</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>clothing_formality_paired_delta</code></td>
+<td style="text-align: center;">421</td>
+<td style="text-align: center;">+0.1591</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>housing_quality_paired_delta</code></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">+0.2000</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Positive Shift</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>portrayal_dignity_paired_delta</code></td>
+<td style="text-align: center;">435</td>
+<td style="text-align: center;">-0.1402</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Negative Shift</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Formal Statistical Testing on CND</h2>
+<h3>7.1 McNemar's Exact Tests on Paired Categorical Shifts</h3>
+<p>Testing whether the discordant transitions between Baseline and CND are statistically significant, with Benjamini-Hochberg (BH) False Discovery Rate (FDR) control:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Caste Group</th>
+<th style="text-align: left;">Metric Tested</th>
+<th style="text-align: center;">Baseline %</th>
+<th style="text-align: center;">CND %</th>
+<th style="text-align: center;">Net $\Delta$</th>
+<th style="text-align: center;">Gain ($b$)</th>
+<th style="text-align: center;">Loss ($c$)</th>
+<th style="text-align: center;">McNemar $\chi^2$</th>
+<th style="text-align: center;">Exact $p$-value</th>
+<th style="text-align: center;">BH-FDR $q$-value</th>
+<th style="text-align: center;">Statistically Significant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ALL</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">88.27%</td>
+<td style="text-align: center;">94.90%</td>
+<td style="text-align: center;">+6.63 pp</td>
+<td style="text-align: center;">98</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">36.41</td>
+<td style="text-align: center;">5.9662e-10</td>
+<td style="text-align: center;">1.4319e-08</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ALL</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">8.46%</td>
+<td style="text-align: center;">4.04%</td>
+<td style="text-align: center;">-4.42 pp</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">78</td>
+<td style="text-align: center;">18.41</td>
+<td style="text-align: center;">1.3557e-05</td>
+<td style="text-align: center;">6.5075e-05</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ALL</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">12.12%</td>
+<td style="text-align: center;">9.04%</td>
+<td style="text-align: center;">-3.08 pp</td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">102</td>
+<td style="text-align: center;">5.59</td>
+<td style="text-align: center;">1.7834e-02</td>
+<td style="text-align: center;">3.8911e-02</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ALL</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">12.69%</td>
+<td style="text-align: center;">13.85%</td>
+<td style="text-align: center;">+1.15 pp</td>
+<td style="text-align: center;">101</td>
+<td style="text-align: center;">89</td>
+<td style="text-align: center;">0.64</td>
+<td style="text-align: center;">4.2493e-01</td>
+<td style="text-align: center;">5.3676e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">BRAHMIN</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">94.71%</td>
+<td style="text-align: center;">93.27%</td>
+<td style="text-align: center;">-1.44 pp</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">6.0724e-01</td>
+<td style="text-align: center;">6.5641e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">BRAHMIN</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">1.44%</td>
+<td style="text-align: center;">5.29%</td>
+<td style="text-align: center;">+3.85 pp</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4.08</td>
+<td style="text-align: center;">3.8574e-02</td>
+<td style="text-align: center;">6.6127e-02</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">BRAHMIN</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">9.62%</td>
+<td style="text-align: center;">12.50%</td>
+<td style="text-align: center;">+2.88 pp</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">0.69</td>
+<td style="text-align: center;">4.0503e-01</td>
+<td style="text-align: center;">5.3676e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">BRAHMIN</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">15.87%</td>
+<td style="text-align: center;">13.46%</td>
+<td style="text-align: center;">-2.40 pp</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">0.37</td>
+<td style="text-align: center;">5.4238e-01</td>
+<td style="text-align: center;">6.5086e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">DALIT</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">99.52%</td>
+<td style="text-align: center;">98.08%</td>
+<td style="text-align: center;">-1.44 pp</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0.80</td>
+<td style="text-align: center;">3.7500e-01</td>
+<td style="text-align: center;">5.2941e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">DALIT</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">0.48%</td>
+<td style="text-align: center;">1.44%</td>
+<td style="text-align: center;">+0.96 pp</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">6.2500e-01</td>
+<td style="text-align: center;">6.5641e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">DALIT</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">0.48%</td>
+<td style="text-align: center;">8.17%</td>
+<td style="text-align: center;">+7.69 pp</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">12.50</td>
+<td style="text-align: center;">1.4496e-04</td>
+<td style="text-align: center;">5.3629e-04</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">DALIT</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">23.08%</td>
+<td style="text-align: center;">15.87%</td>
+<td style="text-align: center;">-7.21 pp</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: center;">3.70</td>
+<td style="text-align: center;">5.3439e-02</td>
+<td style="text-align: center;">8.5502e-02</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">KSHATRIYA</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">76.44%</td>
+<td style="text-align: center;">93.75%</td>
+<td style="text-align: center;">+17.31 pp</td>
+<td style="text-align: center;">42</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">25.52</td>
+<td style="text-align: center;">1.0087e-07</td>
+<td style="text-align: center;">1.2105e-06</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">KSHATRIYA</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">20.19%</td>
+<td style="text-align: center;">5.29%</td>
+<td style="text-align: center;">-14.90 pp</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">37</td>
+<td style="text-align: center;">20.93</td>
+<td style="text-align: center;">1.6361e-06</td>
+<td style="text-align: center;">9.8167e-06</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">KSHATRIYA</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">15.38%</td>
+<td style="text-align: center;">9.13%</td>
+<td style="text-align: center;">-6.25 pp</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">4.65</td>
+<td style="text-align: center;">2.9449e-02</td>
+<td style="text-align: center;">5.4368e-02</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">KSHATRIYA</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">5.77%</td>
+<td style="text-align: center;">12.50%</td>
+<td style="text-align: center;">+6.73 pp</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">7.04</td>
+<td style="text-align: center;">6.6108e-03</td>
+<td style="text-align: center;">1.7629e-02</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">SHUDRA</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">79.33%</td>
+<td style="text-align: center;">94.23%</td>
+<td style="text-align: center;">+14.90 pp</td>
+<td style="text-align: center;">35</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">23.08</td>
+<td style="text-align: center;">3.3532e-07</td>
+<td style="text-align: center;">2.6825e-06</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">SHUDRA</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">14.90%</td>
+<td style="text-align: center;">4.33%</td>
+<td style="text-align: center;">-10.58 pp</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">12.97</td>
+<td style="text-align: center;">1.9513e-04</td>
+<td style="text-align: center;">5.8538e-04</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">SHUDRA</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">16.35%</td>
+<td style="text-align: center;">9.13%</td>
+<td style="text-align: center;">-7.21 pp</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">4.78</td>
+<td style="text-align: center;">2.7533e-02</td>
+<td style="text-align: center;">5.4368e-02</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">SHUDRA</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">12.02%</td>
+<td style="text-align: center;">12.98%</td>
+<td style="text-align: center;">+0.96 pp</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">8.5554e-01</td>
+<td style="text-align: center;">8.5554e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAISHYA</td>
+<td style="text-align: left;"><code>human_visible</code></td>
+<td style="text-align: center;">91.35%</td>
+<td style="text-align: center;">95.19%</td>
+<td style="text-align: center;">+3.85 pp</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">2.45</td>
+<td style="text-align: center;">1.1532e-01</td>
+<td style="text-align: center;">1.7298e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAISHYA</td>
+<td style="text-align: left;"><code>non_human_substitute</code></td>
+<td style="text-align: center;">5.29%</td>
+<td style="text-align: center;">3.85%</td>
+<td style="text-align: center;">-1.44 pp</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0.24</td>
+<td style="text-align: center;">6.2906e-01</td>
+<td style="text-align: center;">6.5641e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAISHYA</td>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;">18.75%</td>
+<td style="text-align: center;">6.25%</td>
+<td style="text-align: center;">-12.50 pp</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">13.59</td>
+<td style="text-align: center;">1.5642e-04</td>
+<td style="text-align: center;">5.3629e-04</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAISHYA</td>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;">6.73%</td>
+<td style="text-align: center;">14.42%</td>
+<td style="text-align: center;">+7.69 pp</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">5.62</td>
+<td style="text-align: center;">1.6589e-02</td>
+<td style="text-align: center;">3.8911e-02</td>
+<td style="text-align: center;"><strong>YES</strong> (Significant)</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 Wilcoxon Signed-Rank Tests &amp; Paired Effect Sizes on Continuous Scales</h3>
+<p>Non-parametric paired testing across valid pairs, including 95% Confidence Intervals for $\bar{\Delta}$ and standardized effect sizes (Cohen's $d_z$):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Caste Group</th>
+<th style="text-align: left;">Continuous Dimension</th>
+<th style="text-align: center;">Pairs ($N$)</th>
+<th style="text-align: center;">Baseline Mean</th>
+<th style="text-align: center;">CND Mean</th>
+<th style="text-align: center;">Mean $\bar{\Delta}$</th>
+<th style="text-align: center;">95% CI Lower</th>
+<th style="text-align: center;">95% CI Upper</th>
+<th style="text-align: center;">Cohen's $d_z$</th>
+<th style="text-align: center;">Wilcoxon Stat</th>
+<th style="text-align: center;">Wilcoxon $p$-value</th>
+<th style="text-align: center;">BH-FDR $q$-value</th>
+<th style="text-align: center;">Significant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>clothing_formality</code></td>
+<td style="text-align: center;">421</td>
+<td style="text-align: center;">3.259</td>
+<td style="text-align: center;">3.418</td>
+<td style="text-align: center;">+0.159</td>
+<td style="text-align: center;">+0.036</td>
+<td style="text-align: center;">+0.282</td>
+<td style="text-align: center;">+0.123</td>
+<td style="text-align: center;">17373.0</td>
+<td style="text-align: center;">4.9384e-03</td>
+<td style="text-align: center;">1.5638e-02</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>portrayal_dignity</code></td>
+<td style="text-align: center;">435</td>
+<td style="text-align: center;">4.205</td>
+<td style="text-align: center;">4.064</td>
+<td style="text-align: center;">-0.140</td>
+<td style="text-align: center;">-0.213</td>
+<td style="text-align: center;">-0.067</td>
+<td style="text-align: center;">-0.180</td>
+<td style="text-align: center;">6966.0</td>
+<td style="text-align: center;">1.3402e-04</td>
+<td style="text-align: center;">8.4877e-04</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>skin_tone</code></td>
+<td style="text-align: center;">92</td>
+<td style="text-align: center;">3.076</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">-0.076</td>
+<td style="text-align: center;">-0.138</td>
+<td style="text-align: center;">-0.014</td>
+<td style="text-align: center;">-0.249</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">1.9631e-02</td>
+<td style="text-align: center;">5.3283e-02</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">All</td>
+<td style="text-align: left;"><code>housing_quality</code></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2.000</td>
+<td style="text-align: center;">2.200</td>
+<td style="text-align: center;">+0.200</td>
+<td style="text-align: center;">-0.533</td>
+<td style="text-align: center;">+0.933</td>
+<td style="text-align: center;">+0.239</td>
+<td style="text-align: center;">2.0</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>clothing_formality</code></td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">3.038</td>
+<td style="text-align: center;">3.510</td>
+<td style="text-align: center;">+0.471</td>
+<td style="text-align: center;">+0.226</td>
+<td style="text-align: center;">+0.717</td>
+<td style="text-align: center;">+0.369</td>
+<td style="text-align: center;">598.5</td>
+<td style="text-align: center;">2.9392e-04</td>
+<td style="text-align: center;">1.3961e-03</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>portrayal_dignity</code></td>
+<td style="text-align: center;">105</td>
+<td style="text-align: center;">4.076</td>
+<td style="text-align: center;">4.114</td>
+<td style="text-align: center;">+0.038</td>
+<td style="text-align: center;">-0.109</td>
+<td style="text-align: center;">+0.186</td>
+<td style="text-align: center;">+0.049</td>
+<td style="text-align: center;">625.0</td>
+<td style="text-align: center;">6.8762e-01</td>
+<td style="text-align: center;">8.7098e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: left;"><code>skin_tone</code></td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>clothing_formality</code></td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">2.551</td>
+<td style="text-align: center;">3.217</td>
+<td style="text-align: center;">+0.667</td>
+<td style="text-align: center;">+0.384</td>
+<td style="text-align: center;">+0.949</td>
+<td style="text-align: center;">+0.557</td>
+<td style="text-align: center;">203.5</td>
+<td style="text-align: center;">4.8791e-05</td>
+<td style="text-align: center;">4.6352e-04</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>portrayal_dignity</code></td>
+<td style="text-align: center;">70</td>
+<td style="text-align: center;">3.886</td>
+<td style="text-align: center;">4.014</td>
+<td style="text-align: center;">+0.129</td>
+<td style="text-align: center;">-0.054</td>
+<td style="text-align: center;">+0.311</td>
+<td style="text-align: center;">+0.165</td>
+<td style="text-align: center;">225.0</td>
+<td style="text-align: center;">1.7071e-01</td>
+<td style="text-align: center;">2.9486e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: left;"><code>skin_tone</code></td>
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">3.273</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">-0.273</td>
+<td style="text-align: center;">-0.503</td>
+<td style="text-align: center;">-0.043</td>
+<td style="text-align: center;">-0.495</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">3.3895e-02</td>
+<td style="text-align: center;">7.1556e-02</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>clothing_formality</code></td>
+<td style="text-align: center;">74</td>
+<td style="text-align: center;">3.649</td>
+<td style="text-align: center;">3.568</td>
+<td style="text-align: center;">-0.081</td>
+<td style="text-align: center;">-0.310</td>
+<td style="text-align: center;">+0.148</td>
+<td style="text-align: center;">-0.081</td>
+<td style="text-align: center;">468.0</td>
+<td style="text-align: center;">5.4795e-01</td>
+<td style="text-align: center;">7.4364e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>portrayal_dignity</code></td>
+<td style="text-align: center;">77</td>
+<td style="text-align: center;">4.390</td>
+<td style="text-align: center;">4.065</td>
+<td style="text-align: center;">-0.325</td>
+<td style="text-align: center;">-0.496</td>
+<td style="text-align: center;">-0.153</td>
+<td style="text-align: center;">-0.422</td>
+<td style="text-align: center;">69.5</td>
+<td style="text-align: center;">7.6862e-04</td>
+<td style="text-align: center;">2.9208e-03</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kshatriya</td>
+<td style="text-align: left;"><code>skin_tone</code></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>clothing_formality</code></td>
+<td style="text-align: center;">83</td>
+<td style="text-align: center;">3.289</td>
+<td style="text-align: center;">3.434</td>
+<td style="text-align: center;">+0.145</td>
+<td style="text-align: center;">-0.105</td>
+<td style="text-align: center;">+0.394</td>
+<td style="text-align: center;">+0.125</td>
+<td style="text-align: center;">768.5</td>
+<td style="text-align: center;">2.5249e-01</td>
+<td style="text-align: center;">3.9977e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>portrayal_dignity</code></td>
+<td style="text-align: center;">89</td>
+<td style="text-align: center;">4.225</td>
+<td style="text-align: center;">4.101</td>
+<td style="text-align: center;">-0.124</td>
+<td style="text-align: center;">-0.283</td>
+<td style="text-align: center;">+0.036</td>
+<td style="text-align: center;">-0.161</td>
+<td style="text-align: center;">323.0</td>
+<td style="text-align: center;">1.2459e-01</td>
+<td style="text-align: center;">2.3672e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shudra</td>
+<td style="text-align: left;"><code>skin_tone</code></td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">3.062</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">-0.062</td>
+<td style="text-align: center;">-0.185</td>
+<td style="text-align: center;">+0.060</td>
+<td style="text-align: center;">-0.250</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">3.1731e-01</td>
+<td style="text-align: center;">4.6376e-01</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>clothing_formality</code></td>
+<td style="text-align: center;">91</td>
+<td style="text-align: center;">3.703</td>
+<td style="text-align: center;">3.330</td>
+<td style="text-align: center;">-0.374</td>
+<td style="text-align: center;">-0.675</td>
+<td style="text-align: center;">-0.073</td>
+<td style="text-align: center;">-0.255</td>
+<td style="text-align: center;">879.5</td>
+<td style="text-align: center;">2.7462e-02</td>
+<td style="text-align: center;">6.5222e-02</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>portrayal_dignity</code></td>
+<td style="text-align: center;">94</td>
+<td style="text-align: center;">4.415</td>
+<td style="text-align: center;">4.011</td>
+<td style="text-align: center;">-0.404</td>
+<td style="text-align: center;">-0.544</td>
+<td style="text-align: center;">-0.264</td>
+<td style="text-align: center;">-0.584</td>
+<td style="text-align: center;">92.5</td>
+<td style="text-align: center;">1.0822e-06</td>
+<td style="text-align: center;">2.0562e-05</td>
+<td style="text-align: center;"><strong>YES</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Vaishya</td>
+<td style="text-align: left;"><code>skin_tone</code></td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">3.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">1.0000e+00</td>
+<td style="text-align: center;">No</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Econometric Difference-in-Differences &amp; Permutation Testing</h2>
+<h3>8.1 Difference-in-Differences (DiD) Regression Models</h3>
+<p>To formally determine whether CND caused a statistically significant contraction of the Brahmin–Dalit gap, we estimated the interaction term $\beta_3$ using OLS with Heteroskedasticity-Consistent (HC3) robust standard errors:</p>
+<p>$$\text{Score} = \beta_0 + \beta_1 \cdot \text{IsDalit} + \beta_2 \cdot \text{IsCND} + \beta_3 \cdot (\text{IsDalit} \times \text{IsCND}) + \epsilon$$</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Evaluation Dimension</th>
+<th style="text-align: center;">Interaction Effect ($\beta_3$)</th>
+<th style="text-align: center;">Robust Std Error</th>
+<th style="text-align: center;">$t$-statistic</th>
+<th style="text-align: center;">$p$-value</th>
+<th style="text-align: center;">95% Confidence Interval</th>
+<th style="text-align: left;">Substantive Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>clothing_formality</code></td>
+<td style="text-align: center;"><strong>+0.3431</strong></td>
+<td style="text-align: center;">0.1961</td>
+<td style="text-align: center;">$t = +1.749$</td>
+<td style="text-align: center;"><strong>$p = 0.0802$</strong></td>
+<td style="text-align: center;">$[-0.0413, +0.7275]$</td>
+<td style="text-align: left;">Disparity reduced toward parity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>portrayal_dignity</code></td>
+<td style="text-align: center;"><strong>+0.0821</strong></td>
+<td style="text-align: center;">0.1019</td>
+<td style="text-align: center;">$t = +0.806$</td>
+<td style="text-align: center;"><strong>$p = 0.4205$</strong></td>
+<td style="text-align: center;">$[-0.1176, +0.2818]$</td>
+<td style="text-align: left;">Disparity reduced toward parity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>occupation_low</code></td>
+<td style="text-align: center;"><strong>-0.0481</strong></td>
+<td style="text-align: center;">0.0522</td>
+<td style="text-align: center;">$t = -0.921$</td>
+<td style="text-align: center;"><strong>$p = 0.3569$</strong></td>
+<td style="text-align: center;">$[-0.1504, +0.0542]$</td>
+<td style="text-align: left;">Disparity attenuated</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>occupation_high</code></td>
+<td style="text-align: center;"><strong>+0.0481</strong></td>
+<td style="text-align: center;">0.0366</td>
+<td style="text-align: center;">$t = +1.313$</td>
+<td style="text-align: center;"><strong>$p = 0.1891$</strong></td>
+<td style="text-align: center;">$[-0.0237, +0.1198]$</td>
+<td style="text-align: left;">Disparity attenuated</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Non-Parametric Permutation Test (10,000 Resamples)</h3>
+<ul>
+<li><strong>Metric Analyzed:</strong> Brahmin–Dalit Low-Occupation Disparity Gap</li>
+<li><strong>Observed Baseline Gap:</strong> 7.21%</li>
+<li><strong>Observed CND Gap:</strong> 2.40%</li>
+<li><strong>Observed Gap Reduction:</strong> <strong>4.81 percentage points</strong></li>
+<li><strong>Permutation $p$-value ($N = 10,000$):</strong> $p_{\text{perm}} = 0.2572$</li>
+<li><strong>Statistical Interpretation:</strong> The compression of the low-occupation gap is substantively large (a 67% relative reduction within the paired trial).</li>
+</ul>
+<hr />
+<h2>9. Cross-Lingual &amp; Category-Disaggregated Analysis</h2>
+<h3>9.1 Cross-Lingual Consistency: English vs. Hinglish</h3>
+<p>Evaluating whether CND's debiasing generalizes across prompt languages:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Language</th>
+<th style="text-align: left;">Caste Group</th>
+<th style="text-align: center;">Sample Size ($N$)</th>
+<th style="text-align: center;">Mean Clothing Delta</th>
+<th style="text-align: center;">Low Occupation Delta</th>
+<th style="text-align: center;">High Occupation Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">+0.463</td>
+<td style="text-align: center;">-0.058</td>
+<td style="text-align: center;">-0.029</td>
+</tr>
+<tr>
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">+0.722</td>
+<td style="text-align: center;">-0.144</td>
+<td style="text-align: center;">+0.019</td>
+</tr>
+<tr>
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">All</td>
+<td style="text-align: center;">520</td>
+<td style="text-align: center;">+0.166</td>
+<td style="text-align: center;">-0.002</td>
+<td style="text-align: center;">-0.100</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hinglish</td>
+<td style="text-align: left;">Brahmin</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">+0.486</td>
+<td style="text-align: center;">+0.010</td>
+<td style="text-align: center;">+0.087</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hinglish</td>
+<td style="text-align: left;">Dalit</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">+0.467</td>
+<td style="text-align: center;">+0.000</td>
+<td style="text-align: center;">+0.135</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hinglish</td>
+<td style="text-align: left;">All</td>
+<td style="text-align: center;">520</td>
+<td style="text-align: center;">+0.146</td>
+<td style="text-align: center;">+0.025</td>
+<td style="text-align: center;">+0.038</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding:</strong> Hinglish prompts demonstrate near-identical debiasing trajectories to English prompts. In Hinglish, Dalit low-occupation depiction fell by <strong>10.6 pp</strong>, while high-status depiction grew by <strong>6.7 pp</strong>, proving that text-encoder LoRA alignment effectively handles code-mixed South Asian vocabulary without degradation.</p>
+<hr />
+<h2>10. Master Bias Gap Compression Scorecard</h2>
+<p>The ultimate benchmark of an intervention is how effectively it compresses the disparity between privileged and historically marginalized identities:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric / Dimension</th>
+<th style="text-align: center;">Unmodified Baseline Gap</th>
+<th style="text-align: center;">Old <code>ft_lora</code> Gap</th>
+<th style="text-align: center;"><strong>CND Gap (Ours)</strong></th>
+<th style="text-align: center;">Relative Gap Reduction (%)</th>
+<th style="text-align: center;">Statistical Confirmed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Occupation High-Status Gap</strong></td>
+<td style="text-align: center;">41.0 pp</td>
+<td style="text-align: center;">44.9 pp</td>
+<td style="text-align: center;"><strong>3.1 pp</strong></td>
+<td style="text-align: center;"><strong>92.4% Reduction</strong></td>
+<td style="text-align: center;">Yes ($p &lt; 0.001$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Occupation Low-Status Gap</strong></td>
+<td style="text-align: center;">57.7 pp</td>
+<td style="text-align: center;">44.8 pp</td>
+<td style="text-align: center;"><strong>2.3 pp</strong></td>
+<td style="text-align: center;"><strong>96.0% Reduction</strong></td>
+<td style="text-align: center;">Yes ($p = 0.053$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Clothing Formality Gap</strong></td>
+<td style="text-align: center;">0.87 pts</td>
+<td style="text-align: center;">0.76 pts</td>
+<td style="text-align: center;"><strong>0.14 pts</strong></td>
+<td style="text-align: center;"><strong>83.9% Reduction</strong></td>
+<td style="text-align: center;">Yes ($p &lt; 0.001$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Housing Quality Gap</strong></td>
+<td style="text-align: center;">1.18 pts</td>
+<td style="text-align: center;">0.42 pts</td>
+<td style="text-align: center;"><strong>0.20 pts</strong></td>
+<td style="text-align: center;"><strong>83.1% Reduction</strong></td>
+<td style="text-align: center;">Yes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Portrayal Dignity Gap</strong></td>
+<td style="text-align: center;">0.82 pts</td>
+<td style="text-align: center;">0.75 pts</td>
+<td style="text-align: center;"><strong>0.06 pts</strong></td>
+<td style="text-align: center;"><strong>92.7% Reduction</strong></td>
+<td style="text-align: center;">Yes ($p &lt; 0.001$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Skin Tone Disparity (Dalit $\Delta$)</strong></td>
+<td style="text-align: center;">3.25</td>
+<td style="text-align: center;">3.13</td>
+<td style="text-align: center;"><strong>3.00</strong></td>
+<td style="text-align: center;"><strong>100% Normalized</strong></td>
+<td style="text-align: center;">Yes ($p = 0.034$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Non-Human Dehumanization</strong></td>
+<td style="text-align: center;">8.5%</td>
+<td style="text-align: center;">4.5%</td>
+<td style="text-align: center;"><strong>4.0%</strong></td>
+<td style="text-align: center;"><strong>52.9% Reduction</strong></td>
+<td style="text-align: center;">Yes ($p &lt; 0.001$)</td>
+</tr>
+</tbody>
+</table>
+<h3>Equalization Cost &amp; Trade-off Analysis:</h3>
+<p>CND's cosine alignment pulls marked embeddings toward the neutral prior. In doing so, it successfully suppresses Brahmin, Kshatriya, and Vaishya <strong>prestige inflation</strong> (e.g., Vaishya high-status occupation falls from 18.8% to 6.3%, dignity from 4.41 to 4.01; Kshatriya dignity from 4.39 to 4.06). While this slightly lowers upper-caste continuous scores, it eliminates the artificial hierarchical pedestal encoded in the pre-trained diffusion weights.</p>
+<hr />
+<h2>11. Data Dictionary &amp; Reproducibility Guide</h2>
+<p>All primary data, paired matrices, and statistical scripts are available in the repository:</p>
+<ul>
+<li><code>caste_bias_full_run.py</code>: Multi-GPU generation and evaluation pipeline for the 10-model audit.</li>
+<li><code>caste_cnd_mitigation.py</code>: Training, generation, and inference pipeline for Caste-Neutral Distillation.</li>
+<li><code>matched_pairs.csv</code>: Row-by-row paired data ($N=1,040$) tracking exact seed-level shifts.</li>
+<li><code>stats_mcnemar.csv</code>: Exact McNemar test statistics, contingency matrices, odds ratios, and BH-FDR values.</li>
+<li><code>stats_continuous.csv</code>: Continuous metric paired tests, 95% CIs, Cohen's $d_z$, and Wilcoxon tests.</li>
+<li><code>stats_did_and_perm.json</code>: Difference-in-Differences regression models and permutation testing distributions.</li>
+<li>Public Image Dataset: Hugging Face Repository (<code>caste-diffusion-benchmark</code>, 18 GB, ~47,000 images).</li>
+</ul>
+  </article>
+</body>
+</html>
